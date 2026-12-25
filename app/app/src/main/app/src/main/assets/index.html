@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أعوان وقاية استعجالات</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef3f7;
+ color:#183447;
+}
+header{
+ background:#123b52;
+ color:white;
+ padding:24px 15px;
+ text-align:center;
+}
+header h1{margin:0;font-size:24px}
+header p{margin:8px 0 0;font-size:14px}
+main{padding:16px;max-width:650px;margin:auto}
+.card{
+ background:white;
+ border-radius:14px;
+ padding:18px;
+ margin-bottom:14px;
+ box-shadow:0 2px 8px #00000012;
+}
+h2{font-size:18px;margin-top:0;color:#176b87}
+input,button{
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ font-size:16px;
+ margin-top:9px;
+}
+input{border:1px solid #ccd6dd}
+button{
+ border:0;
+ background:#176b87;
+ color:white;
+ font-weight:bold;
+}
+button:active{opacity:.8}
+.result{
+ background:#e6f3f7;
+ padding:13px;
+ border-radius:9px;
+ margin-top:12px;
+ line-height:1.8;
+}
+footer{text-align:center;color:#71818c;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>أعوان وقاية استعجالات</h1>
+<p>نظام تنظيم ومتابعة المناوبات</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>مرحباً بك</h2>
+<p>تطبيق خاص بتنظيم عمل أعوان الوقاية ومتابعة الأفواج والمناوبات.</p>
+</div>
+
+<div class="card">
+<h2>تحديد تاريخ المناوبة</h2>
+<label for="workDate">اختر التاريخ:</label>
+<input type="date" id="workDate">
+<button onclick="showSchedule()">عرض برنامج المناوبة</button>
+<div id="result" class="result">
+اختر تاريخاً لعرض الفوج المناوب.
+</div>
+</div>
+
+<div class="card">
+<h2>الأفواج</h2>
+<p>الفوج A</p>
+<p>الفوج B</p>
+<p>الفوج C</p>
+<p>الفوج D</p>
+<p>الفوج E</p>
+</div>
+
+</main>
+
+<footer>
+أعوان وقاية استعجالات
+</footer>
+
+<script>
+function showSchedule(){
+ const date=document.getElementById("workDate").value;
+ const result=document.getElementById("result");
+
+ if(!date){
+  result.textContent="يرجى اختيار التاريخ أولاً.";
+  return;
+ }
+
+ const groups=["A","B","C","D","E"];
+ const start=new Date(2026,11,26);
+ const selected=new Date(date+"T12:00:00");
+ const diff=Math.floor((selected-start)/86400000);
+ const index=((diff%5)+5)%5;
+ const group=groups[index];
+
+ result.innerHTML=
+ "التاريخ: "+date+"<br>"+
+ "الفوج: "+group+"<br>"+
+ "نظام المناوبة: 06:00 إلى 13:00 أو 13:00 إلى 07:00 حسب دورة الفوج.";
+}
+</script>
+
+</body>
+</html>
